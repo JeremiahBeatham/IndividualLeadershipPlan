@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Service Leadership Program — Individual Leadership Plan | Bush School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aggie: {
+              DEFAULT: '#500000',
+              dark: '#380000',
+              light: '#732f2f',
+              tint: '#fdf6f6',
+              border: '#e5caca'
+            },
+            stonewarm: '#faf8f5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #faf8f5;
+      color: #0f172a;
+    }
+
+    /* Clean Executive Print Styles — resolves all overlapping callouts & broken tables */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .page-break-inside-avoid {
+        break-inside: avoid;
+      }
+      table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+      th, td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 6px 8px !important;
+        vertical-align: top !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-aggie-tint text-aggie flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-lg font-semibold text-slate-900">Confirm Action</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 mt-1">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Cancel
+        </button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 text-sm font-medium text-white bg-aggie hover:bg-aggie-dark rounded-xl transition shadow-xs">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Link Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Share Individual Leadership Plan</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Share a blank template link with a peer, or share a snapshot link containing your current responses.</p>
+        </div>
+        <button type="button" onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-800">Option 1: Blank Workbook Template Link</span>
+            <span class="text-[11px] text-emerald-700 font-semibold">Starts at 0%</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">Best for sending to a friend or classmate so they can fill out their own plan from scratch.</p>
+          <div class="flex gap-2">
+            <input type="text" id="share-blank-url" readonly class="flex-1 text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-slate-600 focus:outline-none" />
+            <button type="button" onclick="copyInputUrl('share-blank-url', 'Blank workbook link copied!')" class="px-3.5 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-lg transition shrink-0">
+              Copy Link
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-aggie-tint/60 border border-aggie-border rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-aggie">Option 2: Shareable Plan Snapshot Link</span>
+            <span class="text-[11px] text-aggie font-semibold">Includes Your Entries</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">Encodes your current ILP progress directly into the URL hash so a mentor or friend can view and edit their own copy.</p>
+          <div class="flex gap-2">
+            <input type="text" id="share-state-url" readonly class="flex-1 text-xs bg-white border border-aggie-border rounded-lg px-2.5 py-2 text-slate-600 focus:outline-none" />
+            <button type="button" onclick="copyInputUrl('share-state-url', 'Snapshot link with your plan copied!')" class="px-3.5 py-2 text-xs font-semibold bg-aggie hover:bg-aggie-dark text-white rounded-lg transition shrink-0">
+              Copy Snapshot
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closeShareModal()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Plan Banner (Shown when opened via #plan=... URL) -->
+  <div id="shared-plan-banner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-950 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><strong>Viewing Shared ILP Snapshot:</strong> Any edits you make are saved to your browser's local workbook.</span>
+      <button type="button" onclick="startFreshBlankFromShared()" class="px-3 py-1 bg-amber-900 text-white font-semibold rounded-lg hover:bg-amber-950 transition">
+        Start My Own Blank Copy (0%)
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Texas A&M Bush School Header Bar -->
+  <header class="bg-aggie text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Texas A&M / Bush School Stylized Block Crest -->
+        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/25 flex flex-col items-center justify-center shrink-0">
+          <span class="font-serif font-bold text-sm tracking-tight leading-none">ATM</span>
+          <span class="text-[8px] uppercase tracking-widest text-rose-200 mt-0.5">Bush</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-widest text-rose-200 font-semibold">Public Service Leadership Program</span>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[11px] bg-white/10 text-rose-100 px-2 py-0.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Auto-saved
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight">Individual Leadership Plan (ILP)</h1>
+        </div>
+      </div>
+
+      <!-- Global Action Toolbar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openShareModal()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl shadow-xs transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share Link</span>
+        </button>
+
+        <button type="button" onclick="loadSamplePlan()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white rounded-xl border border-white/15 transition flex items-center gap-1.5">
+          <span>Load Sample Plan</span>
+        </button>
+
+        <button type="button" onclick="exportJSON()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white rounded-xl border border-white/15 transition hidden md:flex items-center gap-1.5">
+          <span>Export JSON</span>
+        </button>
+
+        <label class="px-3 py-2 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white rounded-xl border border-white/15 transition hidden md:flex items-center gap-1.5 cursor-pointer">
+          <span>Import</span>
+          <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </label>
+
+        <button type="button" onclick="confirmResetPlan()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-white/10 hover:bg-rose-950/70 text-rose-100 rounded-xl border border-white/15 transition">
+          Reset / Clear All
+        </button>
+
+        <button type="button" onclick="switchTab('packet')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white text-aggie hover:bg-rose-50 rounded-xl shadow-xs transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Full Packet / Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- Left Navigation & Packet Progress Sidebar -->
+    <aside class="w-full lg:w-76 shrink-0 no-print">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 lg:sticky lg:top-24">
+        <!-- Cover Identity Inputs (Starts Blank = 0%) -->
+        <div class="pb-4 mb-4 border-b border-slate-100">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-aggie">Packet Cover Info</label>
+            <span id="cover-progress-badge" class="text-[11px] font-semibold text-slate-400">0%</span>
+          </div>
+          <input type="text" id="cover-name" placeholder="Name (e.g., Jordan Vance)" oninput="updateCover('name', this.value)"
+            class="w-full text-sm font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie" />
+          <input type="date" id="cover-date" oninput="updateCover('date', this.value)"
+            class="w-full text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie" />
+        </div>
+
+        <!-- Overall Packet Completeness Meter -->
+        <div class="mb-4 bg-stonewarm rounded-xl p-3 border border-slate-200/80">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+            <span>Overall ILP Progress</span>
+            <span id="overall-progress-text" class="text-aggie font-bold">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="h-full bg-aggie rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 9-Section Packet Navigation -->
+        <nav id="sidebar-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <!-- Populated dynamically -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Section Content Area -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 0: COVER & PROGRAM OVERVIEW                       -->
+      <!-- ========================================================= -->
+      <section id="tab-overview" class="tab-panel space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b-2 border-aggie pb-5 mb-6 flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-aggie">Texas A&amp;M University &bull; The Bush School of Government &amp; Public Service</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Public Service Leadership Program</h2>
+              <p class="text-lg font-semibold text-aggie mt-0.5">Individual Leadership Plan (ILP)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-aggie-tint text-aggie border border-aggie-border">Interactive Edition</span>
+          </div>
+
+          <!-- Editorial Callout Quote (Warren Bennis — Clean, Non-Overlapping) -->
+          <blockquote class="bg-aggie-tint/70 border-l-4 border-aggie rounded-r-2xl p-5 mb-6">
+            <p class="font-serif italic text-sm sm:text-base text-slate-800 leading-relaxed">
+              &ldquo;So, the point is not to become a leader. The point is to become yourself, to use yourself completely &ndash; all of your skills, gifts, and energies &ndash; in order to make your vision manifest. You must withhold nothing. You must, in sum, become the person you started out to be, and enjoy the process of becoming.&rdquo;
+            </p>
+            <footer class="text-xs font-bold uppercase tracking-wider text-aggie mt-2.5">&mdash; Warren Bennis</footer>
+          </blockquote>
+
+          <!-- Program Overview Text from Packet Page 2 -->
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <p>
+              Leadership development is a process of learning, self-study, and personal growth. A structured action plan can jump-start your momentum for personal development and keep you moving toward your goals.
+            </p>
+            <p>
+              The <strong>Individual Leadership Plan (ILP)</strong> is an ongoing action plan that can be used to facilitate your development as a leader. In the plan, you assess who you are and envision what you want to become as a leader. In doing so, you will complete a <strong>Personal Vision Statement</strong>, determine your <strong>Core Values</strong>, and define personal and professional <strong>Leadership Development Goals</strong> for the three competency areas for Leadership Development &mdash; <strong>Knowledge, Skills, and Attributes</strong>.
+            </p>
+            <p>
+              Your final challenge will be to determine an <strong>Action Plan</strong> that guides you through steps to take in order to move from your current reality to the achievement of each goal.
+            </p>
+          </div>
+
+          <!-- Packet Table of Contents Overview Cards -->
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Packet Roadmap (Click any section to begin)</h3>
+            <div id="overview-toc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="switchTab('vision')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Begin Section 1: Personal Vision Statement</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: PERSONAL VISION STATEMENT                      -->
+      <!-- ========================================================= -->
+      <section id="tab-vision" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 1 &bull; Packet Page 3</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Personal Vision Statement</h2>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed mb-5">
+            Before you can lead others, you must be able to lead yourself. A personal vision statement entices you to think about your life, clarify its purpose, and identify what is really important to you. Invest time reflecting on the things that are central to your being in order to answer the question, <em>&ldquo;Who am I and what is my higher calling?&rdquo;</em> After writing your vision statement, use it as the standard by which you judge your activities and choices.
+          </p>
+
+          <!-- Clean Woodrow Wilson Quote -->
+          <blockquote class="bg-stonewarm border-l-4 border-aggie rounded-r-2xl p-4 mb-6">
+            <p class="font-serif italic text-sm text-slate-800">
+              &ldquo;No man that does not see visions will ever realize any high hope or undertake any high enterprise.&rdquo;
+            </p>
+            <footer class="text-xs font-bold text-aggie mt-1.5">&mdash; Woodrow Wilson, 28th President of the United States</footer>
+          </blockquote>
+
+          <!-- 4 Key Guidance Points from Page 3 -->
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 mb-6">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Developing Your Personal Vision Statement</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="text-aggie font-bold mt-0.5">&#9733;</span>
+                <span>A personal vision statement focuses on <strong>what you want to be (character)</strong> and <strong>to do (achievements and contributions)</strong> and on the principles upon which being and doing are based.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-aggie font-bold mt-0.5">&#9733;</span>
+                <span>A personal vision statement becomes a <strong>personal constitution</strong>, the basis for making major, life-directing decisions, and the basis for making daily decisions in the midst of emotion and circumstances that affect our lives.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-aggie font-bold mt-0.5">&#9733;</span>
+                <span>The personal vision statement may be written in a variety of ways. Some may choose lists, paragraphs, or poems. <em>&ldquo;Because each individual is unique, a personal mission statement [should] reflect that uniqueness, both in content and form.&rdquo;</em></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-aggie font-bold mt-0.5">&#9733;</span>
+                <span>Once you have a sense of mission/vision, you have the essence of your own proactivity. You have the vision and values which direct your life, the direction from which you set your development goals, and the power of a written constitution against which every decision can be effectively measured.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Personal Vision Statement Input -->
+          <div class="mb-6">
+            <label for="pvs-text" class="block text-sm font-bold text-slate-900 mb-2">Please create your Personal Vision Statement below:</label>
+            <textarea id="pvs-text" rows="6" oninput="updateVisionText(this.value)"
+              placeholder="Draft your Personal Vision Statement here..."
+              class="w-full text-sm leading-relaxed text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+          </div>
+
+          <!-- Self-Evaluation Checklist from Top of Page 4 -->
+          <div class="bg-aggie-tint/50 border border-aggie-border rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-aggie mb-1">Self-Evaluation Checklist</h3>
+            <p class="text-xs text-slate-600 mb-3">After you have written a draft of your Personal Vision Statement, evaluate it by checking off each question below:</p>
+            <div id="pvs-checklist" class="space-y-2">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('overview')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Cover &amp; Overview
+          </button>
+          <button type="button" onclick="switchTab('values')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 2 &mdash; Core Values</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: CORE VALUES                                    -->
+      <!-- ========================================================= -->
+      <section id="tab-values" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 2 &bull; Packet Page 4</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Core Values</h2>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            Your core values are the principles you use to govern your life and define integrity and ethics for you. Effective leaders hold fast to these standards and do not waver, using them to help weigh choices in life. Every effective leader has a list of things they believe to be of worth, quality, or esteem. They are the things the leader prizes and is willing to &ldquo;go to bat&rdquo; for.
+          </p>
+
+          <div class="bg-aggie text-white rounded-xl px-4 py-2.5 text-center text-xs sm:text-sm font-bold tracking-wide mb-5">
+            To be a Principled Leader, you must InVEST in Yourself! &mdash; Ensure your action plans are consistent with your values.
+          </div>
+
+          <!-- Clean Goleman, Boyatzis, McKee Quote -->
+          <blockquote class="bg-stonewarm border-l-4 border-aggie rounded-r-2xl p-4 mb-6">
+            <p class="font-serif italic text-sm text-slate-800">
+              &ldquo;Imagine the [leadership] styles, then, as the array of clubs in a golf pro&rsquo;s bag... the pro &lsquo;senses&rsquo; the challenge ahead, swiftly pulls out the right tool and elegantly puts it to work.&rdquo;
+            </p>
+            <footer class="text-xs font-bold text-aggie mt-1.5">&mdash; Goleman, Boyatzis, McKee</footer>
+          </blockquote>
+
+          <!-- Step 1: Prioritize 8-12 Values from Exact 28 Packet Values -->
+          <div class="mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Step 1: Identify 8&ndash;12 Values Most Important to You</h3>
+                <p class="text-xs text-slate-600">Select the values below (with their definitions from the packet) that resonate most deeply with you.</p>
+              </div>
+              <span id="values-step1-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                0 / 8&ndash;12 selected
+              </span>
+            </div>
+
+            <div id="packet-values-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Optional Custom Value Adder -->
+            <div class="flex flex-col sm:flex-row gap-2 max-w-xl mt-3">
+              <input type="text" id="custom-val-name" placeholder="Add custom value name..." class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-aggie" />
+              <input type="text" id="custom-val-def" placeholder="Brief definition..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomPacketValue();}" class="flex-1 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-aggie" />
+              <button type="button" onclick="addCustomPacketValue()" class="px-4 py-2 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white rounded-xl transition shrink-0">
+                + Add Value
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Narrow Down to Top 3-5 Core Values -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Step 2: Identify Your Top 3&ndash;5 Core Values</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              From the values selected above, identify <strong>3&ndash;5 Core Values</strong> that align most closely with <em>&ldquo;Who you are&rdquo;</em> (from your Personal Vision Statement) and <em>&ldquo;Who you want to be.&rdquo;</em>
+            </p>
+            <div id="top-values-slots" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+              <!-- 5 Dropdown Slots rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('vision')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Section 1
+          </button>
+          <button type="button" onclick="switchTab('attributes')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 3 &mdash; Attributes Analysis</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: ATTRIBUTES ANALYSIS                            -->
+      <!-- ========================================================= -->
+      <section id="tab-attributes" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 3 &bull; Packet Page 5</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Attributes Analysis</h2>
+          </div>
+
+          <div class="text-sm text-slate-700 leading-relaxed space-y-3 mb-6">
+            <p>
+              Effective leaders know their personal strengths, their areas in need of improvement, the characteristics they display in their relationships with others, and their preferences towards specific situations. They also understand that taking strategic and proactive approaches to developing and managing their professional image pays off. In summary, effective leaders have <strong>self, social, and situational awareness</strong>, and manage themselves and their relationships.
+            </p>
+            <p class="font-medium text-slate-900">
+              The good news is that you can be the author of your own identity. Spend some time below reflecting on your approach and needs for developing your own image.
+            </p>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Prompt 1 -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+              <label for="attr-desired" class="block text-base font-bold text-slate-900">Your Desired Professional Image</label>
+              <p class="text-xs text-slate-600 mt-0.5 mb-3">What do you want key constituents to say about you when you are not in the room (your core competencies, strengths, and character traits)?</p>
+              <textarea id="attr-desired" rows="4" oninput="updateAttribute('desiredImage', this.value)"
+                placeholder="Write your reflection here..."
+                class="w-full text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+            </div>
+
+            <!-- Prompt 2 & 3 -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Your Current Image, Culture, and Audience</h3>
+              </div>
+              <div>
+                <label for="attr-expectations" class="block text-xs font-semibold text-slate-800 mb-1.5">What are the expectations for professionalism in the field you are pursuing?</label>
+                <textarea id="attr-expectations" rows="3" oninput="updateAttribute('fieldExpectations', this.value)"
+                  placeholder="Describe norms, communication styles, and standards in your target public service or professional sector..."
+                  class="w-full text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+              </div>
+              <div>
+                <label for="attr-perception" class="block text-xs font-semibold text-slate-800 mb-1.5">How do others currently perceive you?</label>
+                <textarea id="attr-perception" rows="3" oninput="updateAttribute('currentPerception', this.value)"
+                  placeholder="Reflect on feedback from peers, supervisors, professors, and teammates..."
+                  class="w-full text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+              </div>
+            </div>
+
+            <!-- Prompt 4 & 5 -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Strategic Self-Presentation</h3>
+              </div>
+              <div>
+                <label for="attr-stereotypes" class="block text-xs font-semibold text-slate-800 mb-1.5">What stereotypes correlate with your intended profession and how will you handle them?</label>
+                <textarea id="attr-stereotypes" rows="3" oninput="updateAttribute('stereotypes', this.value)"
+                  placeholder="Identify potential assumptions or stereotypes and how you will navigate them constructively..."
+                  class="w-full text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+              </div>
+              <div>
+                <label for="attr-credibility" class="block text-xs font-semibold text-slate-800 mb-1.5">How will you build credibility while maintaining authenticity?</label>
+                <textarea id="attr-credibility" rows="3" oninput="updateAttribute('credibilityAuthenticity', this.value)"
+                  placeholder="Describe how you will demonstrate competence while staying true to your core values..."
+                  class="w-full text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 mt-4">
+            Source attribution from packet: Information for &ldquo;Attributes Analysis&rdquo; retrieved from an article by Mallory Stark about Professor Laura Morgan Roberts&rsquo; expertise in Professional Images (HBS Working Knowledge).
+          </p>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('values')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Section 2
+          </button>
+          <button type="button" onclick="switchTab('skills')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 4 &mdash; Leadership Skills</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: LEADERSHIP SKILLS & ATTACHMENT 1 START MATRIX  -->
+      <!-- ========================================================= -->
+      <section id="tab-skills" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 4 &bull; Packet Page 6 &amp; Attachment 1</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Leadership Skills &amp; START Matrix</h2>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            Skills are the abilities that leaders use to translate their styles, strategies and plans, tools, and techniques into practice. Identifying skills for development requires a level of self-reflection (<strong>Step 1</strong>) to determine those skills you have developed and used in previous leadership/professional opportunities. It also requires self-trajection (<strong>Step 2</strong>), thinking about the skills that will be important to your future success.
+          </p>
+
+          <!-- Clean Goleman, Boyatzis, McKee Quote -->
+          <blockquote class="bg-stonewarm border-l-4 border-aggie rounded-r-2xl p-4 mb-6">
+            <p class="font-serif italic text-sm text-slate-800">
+              &ldquo;A hallmark of achievement is in continually learning &ndash; and teaching &ndash; ways to do better.&rdquo;
+            </p>
+            <footer class="text-xs font-bold text-aggie mt-1.5">&mdash; Goleman, Boyatzis, McKee</footer>
+          </blockquote>
+
+          <!-- Step 1: Existing Strengths -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Step 1: Identify Existing Strengths &amp; Proven Skills</h3>
+            <p class="text-xs text-slate-600 mb-3">
+              Identify skills you have developed and used in previous leadership/professional opportunities (and insights from StrengthsQuest or personality assessments). Highlight the task, method, purpose, value, and outcome.
+            </p>
+            <textarea id="skills-step1" rows="3" oninput="updateSkillsStep1(this.value)"
+              placeholder="List the skills you already do well and evidence from previous roles..."
+              class="w-full text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-aggie/20 focus:border-aggie"></textarea>
+          </div>
+
+          <!-- Step 2: Comprehensive Leadership Skills Inventory -->
+          <div class="mb-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Step 2: Leadership Skills Inventory</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Review the skills below that organizations, government agencies, and businesses deem important. Tag skills you already excel at as <strong class="text-emerald-700">Strength</strong> and skills you need to attain or further improve as <strong class="text-aggie">Develop</strong>.
+            </p>
+
+            <div id="skills-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Other Skills Input -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row items-center gap-2">
+              <span class="text-xs font-bold text-slate-700 shrink-0">Other Skills:</span>
+              <input type="text" id="other-skill-input" placeholder="Add field-specific skill from job announcements..."
+                onkeydown="if(event.key==='Enter'){event.preventDefault(); addOtherSkill();}"
+                class="flex-1 w-full text-xs sm:text-sm bg-white border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:border-aggie" />
+              <button type="button" onclick="addOtherSkill()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-800 text-white rounded-lg hover:bg-slate-900 transition shrink-0">
+                + Add Skill
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Identify 1-3 Focus Skills -->
+          <div class="bg-aggie-tint/60 border border-aggie-border rounded-2xl p-5 mb-6">
+            <h3 class="text-base font-bold text-aggie mb-1">Step 3: Identify 1&ndash;3 Focus Skills for Your ILP</h3>
+            <p class="text-xs text-slate-700 mb-3">
+              From Steps 1 &amp; 2, select <strong>1&ndash;3 skills</strong> on which you would like to focus. These automatically carry forward into Section 5 (Knowledge Gap Matrix) and Section 6 (Development Goals).
+            </p>
+            <div id="focus-skills-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- 3 Focus Skill Slots -->
+            </div>
+          </div>
+
+          <!-- Attachment 1: Optional START Matrix -->
+          <details class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            <summary class="px-5 py-3.5 bg-slate-50 cursor-pointer font-bold text-sm text-slate-800 flex items-center justify-between hover:bg-slate-100 transition">
+              <span>Attachment 1 (Optional): Career &amp; Leadership START Matrix Builder</span>
+              <span class="text-xs font-medium text-aggie">Click to Expand</span>
+            </summary>
+            <div class="p-5 space-y-4">
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Document specific examples of your skills using the <strong>START</strong> approach: <strong>(S)</strong> Situation, <strong>(T)</strong> Task, <strong>(A)</strong> Action, <strong>(R)</strong> Results (quantified), and <strong>(T)</strong> Takeaways.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <input type="text" id="start-skill" placeholder="Skill Name *" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2" />
+                <input type="text" id="start-situation" placeholder="(S) Situation — Context & setting" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2" />
+                <input type="text" id="start-task" placeholder="(T) Task — Your responsibility" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2" />
+                <input type="text" id="start-action" placeholder="(A) Action — What & how you did it" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2" />
+                <input type="text" id="start-results" placeholder="(R) Results — Quantified outcome" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2" />
+                <div class="flex gap-2">
+                  <input type="text" id="start-takeaways" placeholder="(T) Takeaways — Key lesson" class="flex-1 text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2" />
+                  <button type="button" onclick="addStartRow()" class="px-3 py-2 bg-aggie text-white text-xs font-semibold rounded-lg hover:bg-aggie-dark shrink-0">+ Add</button>
+                </div>
+              </div>
+
+              <div id="start-matrix-list" class="space-y-2">
+                <!-- START rows rendered dynamically -->
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('attributes')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Section 3
+          </button>
+          <button type="button" onclick="switchTab('knowledge')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 5 &mdash; Knowledge</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 5: KNOWLEDGE & LEADERSHIP PYRAMID                 -->
+      <!-- ========================================================= -->
+      <section id="tab-knowledge" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 5 &bull; Packet Pages 7&ndash;8</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Knowledge &amp; Leadership Development Pyramid</h2>
+          </div>
+
+          <!-- Clean J. Richard Hackman Quote -->
+          <blockquote class="bg-stonewarm border-l-4 border-aggie rounded-r-2xl p-4 mb-6">
+            <p class="font-serif italic text-sm text-slate-800">
+              &ldquo;Authoritatively setting directions about performance aspirations has multiple benefits: it energizes team members, it orients their attention and action, and it engages their talents.&rdquo;
+            </p>
+            <footer class="text-xs font-bold text-aggie mt-1.5">&mdash; J. Richard Hackman</footer>
+          </blockquote>
+
+          <!-- Crisp SVG Recreation of the Packet's Leadership Pyramid (Page 7) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-center text-slate-500 mb-3">Leadership Development Hierarchy Over Time</h3>
+            <div class="max-w-2xl mx-auto">
+              <svg viewBox="0 0 680 320" class="w-full h-auto" role="img" aria-label="Leadership Pyramid: Knowledge at base, Skills, Attributes, and Values at apex with Time progression arrow">
+                <!-- Tier 1: Apex - Values -->
+                <polygon points="300,18 228,88 372,88" fill="#500000" stroke="#ffffff" stroke-width="2" />
+                <text x="300" y="54" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Values</text>
+                <text x="300" y="69" text-anchor="middle" fill="#fecdd3" font-size="10" font-style="italic">&ldquo;How to be&rdquo;</text>
+                <text x="300" y="82" text-anchor="middle" fill="#ffffff" font-size="9">guiding set of principles</text>
+
+                <!-- Tier 2: Attributes -->
+                <polygon points="228,88 372,88 444,158 156,158" fill="#732f2f" stroke="#ffffff" stroke-width="2" />
+                <text x="300" y="112" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Attributes</text>
+                <text x="300" y="127" text-anchor="middle" fill="#fecdd3" font-size="10" font-style="italic">&ldquo;How to act&rdquo;</text>
+                <text x="300" y="143" text-anchor="middle" fill="#ffffff" font-size="9.5">&bull; professional image &nbsp;&nbsp; &bull; style &amp; preferences</text>
+
+                <!-- Tier 3: Skills -->
+                <polygon points="156,158 444,158 516,228 84,228" fill="#334155" stroke="#ffffff" stroke-width="2" />
+                <text x="300" y="182" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Skills</text>
+                <text x="300" y="197" text-anchor="middle" fill="#cbd5e1" font-size="10" font-style="italic">&ldquo;What to do&rdquo;</text>
+                <text x="300" y="214" text-anchor="middle" fill="#ffffff" font-size="10">&bull; soft skills &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &bull; hard skills</text>
+
+                <!-- Tier 4: Base - Knowledge -->
+                <polygon points="84,228 516,228 588,298 12,298" fill="#1e293b" stroke="#ffffff" stroke-width="2" />
+                <text x="300" y="253" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Knowledge</text>
+                <text x="300" y="269" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-style="italic">&ldquo;What to understand&rdquo;</text>
+                <text x="300" y="286" text-anchor="middle" fill="#ffffff" font-size="10">&bull; theories &amp; ideas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &bull; conceptual frameworks</text>
+
+                <!-- Right Slope "Time" Progression Bar -->
+                <defs>
+                  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#500000" />
+                  </marker>
+                </defs>
+                <line x1="605" y1="295" x2="395" y2="85" stroke="#500000" stroke-width="2.5" marker-end="url(#arrowhead)" />
+                <text x="525" y="185" fill="#500000" font-size="13" font-weight="700" transform="rotate(-45 525 185)">Time &rarr;</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Knowledge Matrix Instructions (Page 8) -->
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            On the previous section, you identified <strong>1&ndash;3 areas of focus</strong> for leadership skills. <em>Skill</em> is the ability to use one&rsquo;s knowledge effectively and readily in execution or performance. Complete the matrix below to determine particular areas where you should gain more knowledge and/or experience for your chosen skills.
+          </p>
+
+          <!-- Packet Example Row (Reference only, clearly labeled) -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 mb-5 text-xs">
+            <div class="font-bold text-amber-950 mb-1">Packet Reference Example (Does not count toward progress):</div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-amber-900">
+              <div><strong>Skill:</strong> Managing Change</div>
+              <div><strong>Understand:</strong> Change is inevitable; not being open to change risks personal and professional growth; most people have a negative attitude toward change.</div>
+              <div><strong>Experience:</strong> Leader of an organization that was analyzing past goals and objectives and creating new ones in order to better serve members and community.</div>
+              <div><strong>Development Needs:</strong> Gain information and experience in how to get others motivated about change; create change without setting off a state of panic.</div>
+            </div>
+          </div>
+
+          <!-- 3 Interactive Knowledge Matrix Rows (Synced with Step 3 Focus Skills) -->
+          <div id="knowledge-matrix-rows" class="space-y-4">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('skills')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Section 4
+          </button>
+          <button type="button" onclick="switchTab('goals')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 6 &mdash; Leadership Development Goals</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 6: LEADERSHIP DEVELOPMENT GOALS (STRETCH & SMART) -->
+      <!-- ========================================================= -->
+      <section id="tab-goals" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 6 &bull; Packet Pages 8&ndash;9</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Leadership Development Goals</h2>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            Using the information obtained from analyzing your Attributes, Skills, and Knowledge, develop <strong>2&ndash;3 STRETCH Leadership Development Goals</strong> and <strong>1&ndash;2 Manageable Goals per STRETCH Goal</strong>. Although you may be enticed to develop multiple goals, studies show that working on too many goals could decrease the probability of achieving any of them.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 text-xs">
+            <div class="bg-aggie-tint/70 border border-aggie-border rounded-xl p-3.5">
+              <span class="font-bold text-aggie block mb-1">&#9733; STRETCH Goals</span>
+              <p class="text-slate-700">Challenging goals that will result in a breakthrough toward reaching your Personal Vision Statement.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <span class="font-bold text-slate-900 block mb-1">&bull; MANAGEABLE Goals (S.M.A.R.T.)</span>
+              <p class="text-slate-700">Specific, Measurable, Attainable, Realistic, and Timely goals that help you get started toward your STRETCH Goals and Vision.</p>
+            </div>
+          </div>
+
+          <!-- Expandable 5 S.M.A.R.T. Goal Guidelines from Page 9 -->
+          <details class="border border-slate-200 rounded-xl bg-slate-50 mb-6">
+            <summary class="px-4 py-2.5 cursor-pointer text-xs font-bold text-slate-800 flex items-center justify-between">
+              <span>*View the 5 S.M.A.R.T. Goal Guidelines (from Packet Page 9)</span>
+              <span class="text-aggie">Expand</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-200 text-xs text-slate-700 space-y-2">
+              <p><strong>Specific</strong> &mdash; A specific goal has a much greater chance of being accomplished than a general goal. Ask yourself the six &ldquo;W&rsquo;s&rdquo; (Who, What, Where, When, Which, Why).</p>
+              <p><strong>Measurable</strong> &mdash; Establish concrete criteria for measuring progress toward attaining each goal. Ask: How much? How many? How will I know when it is accomplished?</p>
+              <p><strong>Attainable</strong> &mdash; When you identify goals that are most important to you, you begin to figure out ways you can make them come true by planning your steps wisely.</p>
+              <p><strong>Realistic</strong> &mdash; To be realistic, a goal must represent an objective toward which you are both <em>willing</em> and <em>able</em> to work.</p>
+              <p><strong>Timely</strong> &mdash; A goal should be grounded within a time frame. &ldquo;Someday&rdquo; won&rsquo;t work, but anchoring your goal within a timeframe sets your mind into motion.</p>
+            </div>
+          </details>
+
+          <!-- 3 Stretch Goal Cards (Matching Packet Structure) -->
+          <div id="stretch-goals-container" class="space-y-5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('knowledge')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Section 5
+          </button>
+          <button type="button" onclick="switchTab('action')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 7 &mdash; Action Plan</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 7: ACTION PLAN                                    -->
+      <!-- ========================================================= -->
+      <section id="tab-action" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-aggie">Section 7 &bull; Packet Page 9</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Action Plan</h2>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed mb-6">
+            Your Action Plan identifies very specific steps you will take, resources you will locate, and the support system you will build to reach your Leadership Goals and work toward your Personal Vision. It moves you from &ldquo;Current Reality&rdquo; to achieving your goals. Complete the plan below for Goal #1, Goal #2, and Goal #3 to jump-start your development.
+          </p>
+
+          <div id="action-plan-tables" class="space-y-6">
+            <!-- Goal #1, #2, #3 Action Tables rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button type="button" onclick="switchTab('goals')" class="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl transition">
+            &larr; Section 6
+          </button>
+          <button type="button" onclick="switchTab('packet')" class="px-5 py-2.5 bg-aggie hover:bg-aggie-dark text-white text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>Next: Section 8 &mdash; Competency Framework &amp; Print Packet</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 8: ATTACHMENT 2 FRAMEWORK & FULL PRINTABLE PACKET -->
+      <!-- ========================================================= -->
+      <section id="tab-packet" class="tab-panel hidden space-y-6">
+        <!-- Attachment 2 Reference Card (Hidden when printing if desired, or shown cleanly) -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-aggie">Attachment 2 &bull; Packet Page 11</span>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Leadership Competency Framework &amp; Executive Packet Export</h2>
+              <p class="text-xs text-slate-600 mt-0.5">Review the Bush School Leadership Competency domains below, share your link, or print your complete formatted ILP.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openShareModal()" class="px-4 py-2 text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl transition">
+                Share Link with a Friend
+              </button>
+              <button type="button" onclick="window.print()" class="px-5 py-2 text-xs sm:text-sm font-semibold bg-aggie hover:bg-aggie-dark text-white rounded-xl shadow-xs transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Print / Save as PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Attachment 2 Competency Domains Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-aggie-tint/60 border border-aggie-border rounded-xl p-3.5">
+              <div class="font-bold text-aggie uppercase mb-1">1. Values (How to Be)</div>
+              <p class="text-slate-700">Public service ethos, ethical courage, personal integrity, accountability, and selfless stewardship.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="font-bold text-slate-900 uppercase mb-1">2. Attributes (How to Act)</div>
+              <p class="text-slate-700">Self-awareness, emotional intelligence, executive presence, adaptability, and authentic credibility.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="font-bold text-slate-900 uppercase mb-1">3. Skills (What to Do)</div>
+              <p class="text-slate-700">Supportive communication, conflict management, delegation, team building, policy &amp; financial analysis.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="font-bold text-slate-900 uppercase mb-1">4. Knowledge (What to Understand)</div>
+              <p class="text-slate-700">Organizational behavior, change theory, governance frameworks, and domain-specific policy expertise.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Compiled Print-Ready Packet -->
+        <article id="compiled-packet-document" class="print-container bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+          <!-- Rendered dynamically -->
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /**
+     * Storage key for persisting the user's Individual Leadership Plan
+     */
+    const STORAGE_KEY = 'bush_school_pslp_ilp_v2';
+
+    /**
+     * Exact 28 Core Values & Definitions from Packet Page 4
+     */
+    const PACKET_CORE_VALUES = [
+      { name: 'Achievement', def: 'some sense of accomplishment, mastery, goal attainment' },
+      { name: 'Advancement', def: 'growth, seniority, and promotion resulting from work well done' },
+      { name: 'Adventure', def: 'new and challenging experiences, calculated risk-taking' },
+      { name: 'Affiliation', def: 'interaction with other people, recognition as a member of a particular group, involvement, belonging' },
+      { name: 'Affluence', def: 'high income, financial success, prosperity' },
+      { name: 'Authority', def: 'position and power to control events and other peoples’ activities' },
+      { name: 'Autonomy', def: 'ability to act independently with few constraints, self-reliance, ability to make decisions/choices' },
+      { name: 'Courage', def: 'willingness to stand up for one’s beliefs' },
+      { name: 'Creativity', def: 'discovering new ideas, programs, or things; demonstrating innovation and imagination' },
+      { name: 'Diverse Perspectives', def: 'unusual ideas and opinions, points of view that may not seem right or popular at first but bear fruit in long run' },
+      { name: 'Duty', def: 'respect for authority, rules, and regulations' },
+      { name: 'Economic Security', def: 'steady and secure employment, adequate financial reward, low risk' },
+      { name: 'Enjoyment', def: 'fun, joy, and laughter' },
+      { name: 'Fame', def: 'prominence, being well known' },
+      { name: 'Friendship', def: 'close personal relationships with others' },
+      { name: 'Health', def: 'physical and mental well-being, vitality' },
+      { name: 'Helping Others', def: 'helping people attain their goals, providing care and support' },
+      { name: 'Humor', def: 'the ability to laugh at oneself and life' },
+      { name: 'Influence', def: 'having an impact or effect on the attitudes or opinions of other people' },
+      { name: 'Inner Harmony', def: 'happiness, contentment, being at peace with oneself' },
+      { name: 'Integrity', def: 'acting in accordance with moral and ethical standards; honesty, sincerity, truth, trustworthiness' },
+      { name: 'Knowledge', def: 'the pursuit of understanding, skill, and expertise; continuous learning' },
+      { name: 'Loyalty', def: 'faithfulness; dedication to individuals, traditions, or organizations' },
+      { name: 'Personal Development', def: 'dedication to maximizing one’s potential' },
+      { name: 'Responsibility', def: 'dependability, reliability, accountability for results' },
+      { name: 'Self-Respect', def: 'pride, self-esteem, sense of personal identity' },
+      { name: 'Spirituality', def: 'strong spiritual or religious beliefs, moral fulfillment' },
+      { name: 'Wisdom', def: 'sound judgment based on knowledge, experience, and understanding' }
+    ];
+
+    /**
+     * Exact 5 Self-Evaluation Checklist Questions from Top of Packet Page 4
+     */
+    const PVS_EVAL_QUESTIONS = [
+      'Do I feel this vision statement represents the integrity I stand for?',
+      'Are direction, purpose, challenge, and motivation signaled in this vision statement?',
+      'Am I aware of the strategies and skills that will help me accomplish what I have written?',
+      'If I were to share my Personal Vision Statement with the world, is this an accurate portrait of who I want to be?',
+      'Final Test: Does this vision statement inspire me?'
+    ];
+
+    /**
+     * Exact 4 Leadership Skill Categories & Items from Packet Page 6
+     */
+    const PACKET_SKILLS_CATEGORIES = [
+      {
+        category: 'Personal Skills',
+        skills: [
+          'Developing Self Awareness',
+          'Managing Personal Stress',
+          'Solving Problems Analytically and Creatively'
+        ]
+      },
+      {
+        category: 'Interpersonal Skills',
+        skills: [
+          'Coaching, Counseling, and Supportive Communication',
+          'Gaining Power and Influence',
+          'Motivating Others',
+          'Managing Conflict'
+        ]
+      },
+      {
+        category: 'Group Skills',
+        skills: [
+          'Empowering and Delegating',
+          'Building Effective Teams and Teamwork',
+          'Managing Change'
+        ]
+      },
+      {
+        category: 'Technical Skills',
+        skills: [
+          'Making Oral and Written Presentations',
+          'Policy Analysis',
+          'Economic Analysis',
+          'Personnel Management',
+          'Budgeting',
+          'Project Management',
+          'Language Proficiency'
+        ]
+      }
+    ];
+
+    /**
+     * Navigation Sections matching the exact packet flow
+     */
+    const NAV_SECTIONS = [
+      { id: 'overview', step: '0', label: 'Cover & Overview', page: 'Pages 1–2' },
+      { id: 'vision', step: '1', label: 'Personal Vision', page: 'Page 3' },
+      { id: 'values', step: '2', label: 'Core Values', page: 'Page 4' },
+      { id: 'attributes', step: '3', label: 'Attributes Analysis', page: 'Page 5' },
+      { id: 'skills', step: '4', label: 'Leadership Skills', page: 'Page 6' },
+      { id: 'knowledge', step: '5', label: 'Knowledge & Pyramid', page: 'Pages 7–8' },
+      { id: 'goals', step: '6', label: 'Development Goals', page: 'Pages 8–9' },
+      { id: 'action', step: '7', label: 'Action Plan', page: 'Page 9' },
+      { id: 'packet', step: '8', label: 'Full Packet / Print', page: 'Pages 10–11' }
+    ];
+
+    /**
+     * Factory for a 100% blank initial state (guarantees 0% completion everywhere on load)
+     */
+    function createEmptyState() {
+      return {
+        cover: {
+          name: '',
+          date: ''
+        },
+        vision: {
+          statement: '',
+          checklist: [false, false, false, false, false]
+        },
+        values: {
+          selected: [],
+          custom: [],
+          top5: ['', '', '', '', '']
+        },
+        attributes: {
+          desiredImage: '',
+          fieldExpectations: '',
+          currentPerception: '',
+          stereotypes: '',
+          credibilityAuthenticity: ''
+        },
+        skills: {
+          step1Strengths: '',
+          tags: {}, // { skillName: 'strength' | 'develop' }
+          otherSkills: [],
+          focus3: ['', '', ''],
+          startMatrix: []
+        },
+        knowledge: {
+          rows: [
+            { skill: '', understand: '', experience: '', needs: '' },
+            { skill: '', understand: '', experience: '', needs: '' },
+            { skill: '', understand: '', experience: '', needs: '' }
+          ]
+        },
+        goals: [
+          {
+            stretch: '',
+            manageable1: '',
+            manageable1Done: false,
+            manageable2: '',
+            manageable2Done: false
+          },
+          {
+            stretch: '',
+            manageable1: '',
+            manageable1Done: false,
+            manageable2: '',
+            manageable2Done: false
+          },
+          {
+            stretch: '',
+            manageable1: '',
+            manageable1Done: false,
+            manageable2: '',
+            manageable2Done: false
+          }
+        ],
+        actionPlan: [
+          {
+            goalLabel: '',
+            steps: [{ actions: '', resources: '', timeline: '', done: false }]
+          },
+          {
+            goalLabel: '',
+            steps: [{ actions: '', resources: '', timeline: '', done: false }]
+          },
+          {
+            goalLabel: '',
+            steps: [{ actions: '', resources: '', timeline: '', done: false }]
+          }
+        ]
+      };
+    }
+
+    /**
+     * Realistic Bush School Sample Plan (Only loaded when user clicks "Load Sample Plan")
+     */
+    function createSampleState() {
+      return {
+        cover: {
+          name: 'Jordan Vance',
+          date: '2026-11-30'
+        },
+        vision: {
+          statement: 'My higher calling is to serve the public good by bridging rigorous policy analysis with compassionate, principled leadership. I strive to be a leader known for unwavering integrity, intellectual humility, and calm decisiveness—someone who builds inclusive teams where every voice is heard and public trust is treated as a sacred stewardship. In every role, I will measure success not by personal title, but by the tangible resilience and well-being of the communities I serve.',
+          checklist: [true, true, true, true, true]
+        },
+        values: {
+          selected: [
+            'Integrity',
+            'Helping Others',
+            'Responsibility',
+            'Courage',
+            'Wisdom',
+            'Knowledge',
+            'Diverse Perspectives',
+            'Personal Development',
+            'Self-Respect'
+          ],
+          custom: [],
+          top5: ['Integrity', 'Helping Others', 'Responsibility', 'Wisdom', 'Courage']
+        },
+        attributes: {
+          desiredImage: 'I want colleagues, faculty, and community stakeholders to describe me as deeply prepared, ethically grounded, empathetic under pressure, and capable of turning complex policy problems into clear, collaborative action.',
+          fieldExpectations: 'Public administration and policy leadership demand non-partisan objectivity, concise executive writing (BLUF), fiscal accountability, and respect for institutional processes.',
+          currentPerception: 'Peers view me as reliable, analytical, and supportive in group work, though sometimes overly cautious about speaking up early in fast-moving executive meetings.',
+          stereotypes: 'Early-career policy analysts are sometimes perceived as overly theoretical or detached from frontline operational realities. I will counter this by actively listening to practitioners and grounding recommendations in implementation feasibility.',
+          credibilityAuthenticity: 'I will build credibility through thorough preparation and transparent evidence while maintaining authenticity by acknowledging uncertainty openly and leading with genuine curiosity.'
+        },
+        skills: {
+          step1Strengths: 'Policy Analysis, Written Briefings, Analytical Problem Solving, and Building Rapport across diverse student and community teams.',
+          tags: {
+            'Policy Analysis': 'strength',
+            'Solving Problems Analytically and Creatively': 'strength',
+            'Building Effective Teams and Teamwork': 'strength',
+            'Making Oral and Written Presentations': 'develop',
+            'Empowering and Delegating': 'develop',
+            'Managing Change': 'develop'
+          },
+          otherSkills: ['Stakeholder Facilitation'],
+          focus3: [
+            'Making Oral and Written Presentations',
+            'Empowering and Delegating',
+            'Managing Change'
+          ],
+          startMatrix: [
+            {
+              skill: 'Policy Analysis',
+              situation: 'Municipal transportation committee needed an evaluation of transit equity across 4 underserved districts.',
+              task: 'Lead data synthesis and draft a 10-page policy memo within 3 weeks.',
+              action: 'Combined census tract commuter data with 18 stakeholder interviews and structured 3 actionable budget options.',
+              results: 'Adopted unanimously by the committee, reallocating $1.2M toward high-frequency bus corridors.',
+              takeaways: 'Pairing quantitative rigor with human stories accelerates executive decision-making.'
+            }
+          ]
+        },
+        knowledge: {
+          rows: [
+            {
+              skill: 'Making Oral and Written Presentations',
+              understand: 'Executive audiences prioritize Bottom-Line-Up-Front (BLUF) clarity over exhaustive chronological methodology.',
+              experience: 'Delivered 15-minute academic seminar presentations, but limited experience handling rapid-fire Q&A from senior officials.',
+              needs: 'Practice 5-minute executive briefings without notes and master structured Q&A framing.'
+            },
+            {
+              skill: 'Empowering and Delegating',
+              understand: 'Effective delegation requires defining clear outcomes, authority boundaries, and check-in cadences rather than micromanaging tasks.',
+              experience: 'Led a 5-person student consulting team where I tended to rewrite sections myself near deadlines.',
+              needs: 'Use RACI charters early in projects and coach teammates through peer review instead of taking over deliverables.'
+            },
+            {
+              skill: 'Managing Change',
+              understand: 'Organizational resistance often stems from fear of loss or lack of clarity around why change is necessary.',
+              experience: 'Helped transition a student organization to a new digital workflow.',
+              needs: 'Study Kotter’s 8-Step Change Model and practice building early coalitions before announcing process shifts.'
+            }
+          ]
+        },
+        goals: [
+          {
+            stretch: 'Command executive presence and deliver high-stakes policy briefings with clarity, brevity, and persuasive confidence.',
+            manageable1: 'Deliver 3 unscripted 7-minute BLUF policy briefings in Bush School Capstone rehearsals by March 15, scoring 4.5/5+ on faculty clarity rubrics.',
+            manageable1Done: true,
+            manageable2: 'Complete the Public Service Executive Communication Workshop and record 2 mock Q&A sessions by April 10.',
+            manageable2Done: false
+          },
+          {
+            stretch: 'Transition from individual contributor to an empowering team leader who elevates others through structured delegation.',
+            manageable1: 'Establish a written RACI workstream charter for my 5-person Capstone team within Week 2 of the semester.',
+            manageable1Done: true,
+            manageable2: 'Conduct two structured mid-project peer feedback retrospectives with zero last-minute solo rewrites.',
+            manageable2Done: false
+          },
+          {
+            stretch: 'Build practical fluency in leading organizational change initiatives within public-sector teams.',
+            manageable1: 'Read Heifetz’s "Leadership on the Line" and summarize 5 adaptive leadership tactics in my reflection journal by February 28.',
+            manageable1Done: false,
+            manageable2: 'Interview 2 municipal department directors on how they navigated a major policy or staffing transition.',
+            manageable2Done: false
+          }
+        ],
+        actionPlan: [
+          {
+            goalLabel: 'Goal #1: Executive Briefing & Persuasive Communication',
+            steps: [
+              {
+                actions: 'Convert Capstone client slide deck into strict BLUF format with 1 takeaway per slide.',
+                resources: 'Bush School Writing & Presentation Center; Capstone Faculty Advisor',
+                timeline: '2027-02-15',
+                done: true
+              },
+              {
+                actions: 'Run two timed 7-minute dry runs with peer panel and incorporate Q&A feedback.',
+                resources: 'Capstone Team Peers & Career Services Coach',
+                timeline: '2027-03-15',
+                done: false
+              }
+            ]
+          },
+          {
+            goalLabel: 'Goal #2: Empowering Delegation & Team Leadership',
+            steps: [
+              {
+                actions: 'Co-author team charter assigning primary ownership for each research deliverable.',
+                resources: 'Project Management RACI Template',
+                timeline: '2027-01-30',
+                done: true
+              }
+            ]
+          },
+          {
+            goalLabel: 'Goal #3: Adaptive Change Management',
+            steps: [
+              {
+                actions: 'Schedule informational interviews with two Bush School alumni serving in city management.',
+                resources: 'Bush School Alumni Network Directory',
+                timeline: '2027-03-01',
+                done: false
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    /**
+     * Global State & Active Tab
+     */
+    let appState = createEmptyState();
+    let currentTab = 'overview';
+    let confirmCallback = null;
+
+    /**
+     * URL Hash Encoding / Decoding for Shareable Links (UTF-8 Safe)
+     */
+    function encodeStateToHash(stateObj) {
+      const json = JSON.stringify(stateObj);
+      const bytes = new TextEncoder().encode(json);
+      let binString = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binString += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeStateFromHash(hashStr) {
+      let base64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) {
+        base64 += '=';
+      }
+      const binString = atob(base64);
+      const bytes = new Uint8Array(binString.length);
+      for (let i = 0; i < binString.length; i++) {
+        bytes[i] = binString.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    /**
+     * Merge partial state safely onto a clean 0% blank state
+     */
+    function mergeWithEmptyState(parsed) {
+      const base = createEmptyState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      return {
+        cover: { ...base.cover, ...(parsed.cover || {}) },
+        vision: {
+          statement: (parsed.vision && parsed.vision.statement) || '',
+          checklist: Array.isArray(parsed.vision && parsed.vision.checklist) && parsed.vision.checklist.length === 5
+            ? parsed.vision.checklist.map(Boolean)
+            : [false, false, false, false, false]
+        },
+        values: {
+          selected: Array.isArray(parsed.values && parsed.values.selected) ? parsed.values.selected : [],
+          custom: Array.isArray(parsed.values && parsed.values.custom) ? parsed.values.custom : [],
+          top5: Array.isArray(parsed.values && parsed.values.top5) && parsed.values.top5.length === 5
+            ? parsed.values.top5
+            : ['', '', '', '', '']
+        },
+        attributes: { ...base.attributes, ...(parsed.attributes || {}) },
+        skills: {
+          step1Strengths: (parsed.skills && parsed.skills.step1Strengths) || '',
+          tags: (parsed.skills && parsed.skills.tags) || {},
+          otherSkills: Array.isArray(parsed.skills && parsed.skills.otherSkills) ? parsed.skills.otherSkills : [],
+          focus3: Array.isArray(parsed.skills && parsed.skills.focus3) && parsed.skills.focus3.length === 3
+            ? parsed.skills.focus3
+            : ['', '', ''],
+          startMatrix: Array.isArray(parsed.skills && parsed.skills.startMatrix) ? parsed.skills.startMatrix : []
+        },
+        knowledge: {
+          rows: Array.isArray(parsed.knowledge && parsed.knowledge.rows) && parsed.knowledge.rows.length === 3
+            ? parsed.knowledge.rows
+            : base.knowledge.rows
+        },
+        goals: Array.isArray(parsed.goals) && parsed.goals.length === 3 ? parsed.goals : base.goals,
+        actionPlan: Array.isArray(parsed.actionPlan) && parsed.actionPlan.length === 3 ? parsed.actionPlan : base.actionPlan
+      };
+    }
+
+    /**
+     * Load initial state: checks URL hash first (#plan=...), otherwise localStorage, otherwise 100% blank (0%)
+     */
+    function loadInitialState() {
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#plan=')) {
+          const encoded = hash.slice(6);
+          if (encoded) {
+            const decoded = decodeStateFromHash(encoded);
+            appState = mergeWithEmptyState(decoded);
+            document.getElementById('shared-plan-banner').classList.remove('hidden');
+            return;
+          }
+        }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          appState = mergeWithEmptyState(JSON.parse(raw));
+        } else {
+          appState = createEmptyState();
+        }
+      } catch (err) {
+        console.error('Error loading state:', err);
+        appState = createEmptyState();
+      }
+    }
+
+    /**
+     * Save state to localStorage and update progress bars
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Error saving state:', err);
+      }
+      updateProgressUI();
+      if (currentTab === 'packet') {
+        renderCompiledPacket();
+      }
+    }
+
+    /**
+     * Calculate exact completion percentages (Strictly 0% when blank!)
+     */
+    function calculateProgress() {
+      // Cover (Name + Date)
+      let coverPct = 0;
+      if (appState.cover.name.trim()) coverPct += 50;
+      if (appState.cover.date.trim()) coverPct += 50;
+
+      // Section 1: Personal Vision Statement (50% statement + 10% per checklist item = 100%)
+      let s1 = 0;
+      if (appState.vision.statement.trim().length > 0) s1 += 50;
+      const checkedCount = appState.vision.checklist.filter(Boolean).length;
+      s1 += checkedCount * 10;
+
+      // Section 2: Core Values (50% for selecting 8-12 values proportionally + 50% for Top 3-5 Core Values)
+      const selCount = appState.values.selected.length;
+      const selScore = Math.min(50, Math.round((selCount / 8) * 50));
+      const topFilled = appState.values.top5.filter(v => v && v.trim()).length;
+      const topScore = Math.min(50, Math.round((topFilled / 3) * 50));
+      const s2 = selScore + topScore;
+
+      // Section 3: Attributes Analysis (5 fields x 20% = 100%)
+      const attrFields = [
+        appState.attributes.desiredImage,
+        appState.attributes.fieldExpectations,
+        appState.attributes.currentPerception,
+        appState.attributes.stereotypes,
+        appState.attributes.credibilityAuthenticity
+      ];
+      const s3 = attrFields.reduce((acc, val) => acc + (val && val.trim().length > 0 ? 20 : 0), 0);
+
+      // Section 4: Leadership Skills (30% Step 1 + 30% tagging skills + 40% choosing Focus Skills)
+      let s4 = 0;
+      if (appState.skills.step1Strengths.trim().length > 0) s4 += 30;
+      const taggedCount = Object.keys(appState.skills.tags).length;
+      if (taggedCount > 0) s4 += Math.min(30, taggedCount * 10);
+      const focusFilled = appState.skills.focus3.filter(f => f && f.trim()).length;
+      if (focusFilled > 0) s4 += Math.min(40, focusFilled * 20);
+
+      // Section 5: Knowledge Matrix (up to 3 rows; each row with skill + understand/experience/needs = 33.3%)
+      let s5 = 0;
+      const activeKnowledgeRows = appState.knowledge.rows.filter(
+        r => (r.skill && r.skill.trim()) || (r.understand && r.understand.trim()) || (r.experience && r.experience.trim()) || (r.needs && r.needs.trim())
+      );
+      if (activeKnowledgeRows.length > 0) {
+        let rowScoreSum = 0;
+        activeKnowledgeRows.forEach(r => {
+          let filled = 0;
+          if (r.skill && r.skill.trim()) filled++;
+          if (r.understand && r.understand.trim()) filled++;
+          if (r.experience && r.experience.trim()) filled++;
+          if (r.needs && r.needs.trim()) filled++;
+          rowScoreSum += (filled / 4);
+        });
+        const denom = Math.max(1, Math.min(3, focusFilled || activeKnowledgeRows.length));
+        s5 = Math.min(100, Math.round((rowScoreSum / denom) * 100));
+      }
+
+      // Section 6: Leadership Development Goals (2 Stretch goals + Manageable goals = 100%)
+      let s6 = 0;
+      appState.goals.slice(0, 2).forEach(g => {
+        if (g.stretch && g.stretch.trim()) s6 += 25;
+        if (g.manageable1 && g.manageable1.trim()) s6 += 25;
+      });
+      // Bonus if 3rd stretch goal filled when first two are partial
+      if (s6 < 100 && appState.goals[2] && appState.goals[2].stretch.trim()) {
+        s6 = Math.min(100, s6 + 25);
+      }
+
+      // Section 7: Action Plan (Goal #1 & Goal #2 action rows filled = 100%)
+      let s7 = 0;
+      appState.actionPlan.forEach((plan, idx) => {
+        const hasFilledStep = plan.steps.some(
+          st => (st.actions && st.actions.trim()) || (st.resources && st.resources.trim()) || (st.timeline && st.timeline.trim())
+        );
+        if (hasFilledStep) {
+          s7 += idx < 2 ? 40 : 20;
+        }
+      });
+      s7 = Math.min(100, s7);
+
+      const overall = Math.round((s1 + s2 + s3 + s4 + s5 + s6 + s7) / 7);
+
+      return {
+        overview: coverPct,
+        vision: s1,
+        values: s2,
+        attributes: s3,
+        skills: s4,
+        knowledge: s5,
+        goals: s6,
+        action: s7,
+        packet: overall,
+        overall
+      };
+    }
+
+    /**
+     * Update Sidebar & Overview Progress Bars
+     */
+    function updateProgressUI() {
+      const p = calculateProgress();
+      document.getElementById('overall-progress-text').textContent = `${p.overall}%`;
+      document.getElementById('overall-progress-bar').style.width = `${p.overall}%`;
+      document.getElementById('cover-progress-badge').textContent = `${p.overview}%`;
+
+      renderSidebarNav(p);
+      renderOverviewToc(p);
+    }
+
+    function renderSidebarNav(progressObj) {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = NAV_SECTIONS.map(sec => {
+        const isActive = currentTab === sec.id;
+        const pct = progressObj[sec.id] || 0;
+        const isComplete = pct === 100 && sec.id !== 'overview' && sec.id !== 'packet';
+
+        return `
+          <button type="button" onclick="switchTab('${sec.id}')"
+            class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left transition shrink-0 lg:shrink ${
+              isActive
+                ? 'bg-aggie text-white font-semibold shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 font-medium'
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                isActive
+                  ? 'bg-white/20 text-white'
+                  : isComplete
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-slate-100 text-slate-600'
+              }">
+                ${isComplete ? '&#10003;' : sec.step}
+              </span>
+              <span class="text-xs sm:text-sm truncate">${sec.label}</span>
+            </div>
+            ${sec.id !== 'overview' && sec.id !== 'packet' ? `
+              <span class="text-[11px] px-1.5 py-0.5 rounded-md ${
+                isActive ? 'bg-white/15 text-rose-100' : 'text-slate-400'
+              }">${pct}%</span>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderOverviewToc(progressObj) {
+      const grid = document.getElementById('overview-toc-grid');
+      if (!grid) return;
+      const tocItems = NAV_SECTIONS.filter(s => s.id !== 'overview');
+      grid.innerHTML = tocItems.map(item => {
+        const pct = progressObj[item.id] || 0;
+        return `
+          <button type="button" onclick="switchTab('${item.id}')"
+            class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:border-aggie/40 hover:bg-aggie-tint/30 transition text-left">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-aggie">${item.page}</span>
+              <div class="text-sm font-bold text-slate-900">${item.step}. ${item.label}</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+              pct === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+            }">${pct}%</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const panel = document.getElementById(`tab-${tabId}`);
+      if (panel) panel.classList.remove('hidden');
+      if (tabId === 'packet') {
+        renderCompiledPacket();
+      }
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * HTML Sanitization Helper
+     */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Toast Notification Helper
+     */
+    function showToast(msg, type = 'default') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'success'
+        ? 'bg-emerald-900 text-white border-emerald-700'
+        : type === 'error'
+          ? 'bg-rose-900 text-white border-rose-700'
+          : 'bg-slate-900 text-white border-slate-700';
+      el.className = `${style} border px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2`;
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    /**
+     * Confirmation Modal
+     */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    /**
+     * Shareable Link Modal
+     */
+    function openShareModal() {
+      const baseUrl = window.location.href.split('#')[0];
+      document.getElementById('share-blank-url').value = baseUrl;
+      const encoded = encodeStateToHash(appState);
+      document.getElementById('share-state-url').value = `${baseUrl}#plan=${encoded}`;
+      const modal = document.getElementById('share-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('share-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyInputUrl(inputId, successMessage) {
+      const input = document.getElementById(inputId);
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMessage, 'success');
+      } catch (err) {
+        showToast('Please press Ctrl+C / Cmd+C to copy the link.', 'error');
+      }
+    }
+
+    function startFreshBlankFromShared() {
+      history.replaceState(null, '', window.location.href.split('#')[0]);
+      document.getElementById('shared-plan-banner').classList.add('hidden');
+      appState = createEmptyState();
+      renderAll();
+      saveState();
+      showToast('Started a fresh blank workbook at 0%.', 'success');
+    }
+
+    /**
+     * Cover Fields
+     */
+    function updateCover(field, val) {
+      appState.cover[field] = val;
+      saveState();
+    }
+
+    function renderCover() {
+      document.getElementById('cover-name').value = appState.cover.name || '';
+      document.getElementById('cover-date').value = appState.cover.date || '';
+    }
+
+    /**
+     * Section 1: Personal Vision Statement
+     */
+    function updateVisionText(val) {
+      appState.vision.statement = val;
+      saveState();
+    }
+
+    function togglePvsCheck(idx) {
+      appState.vision.checklist[idx] = !appState.vision.checklist[idx];
+      renderVision();
+      saveState();
+    }
+
+    function renderVision() {
+      document.getElementById('pvs-text').value = appState.vision.statement || '';
+      const list = document.getElementById('pvs-checklist');
+      list.innerHTML = PVS_EVAL_QUESTIONS.map((q, idx) => {
+        const checked = !!appState.vision.checklist[idx];
+        return `
+          <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/80 cursor-pointer transition">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePvsCheck(${idx})"
+              class="mt-0.5 w-4 h-4 rounded accent-[#500000] cursor-pointer" />
+            <span class="text-xs sm:text-sm ${checked ? 'text-slate-900 font-medium' : 'text-slate-700'}">${escapeHTML(q)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Section 2: Core Values
+     */
+    function toggleCoreValue(name) {
+      const idx = appState.values.selected.indexOf(name);
+      if (idx > -1) {
+        appState.values.selected.splice(idx, 1);
+        // Also clear from top5 if removed
+        appState.values.top5 = appState.values.top5.map(v => (v === name ? '' : v));
+      } else {
+        appState.values.selected.push(name);
+      }
+      renderValues();
+      saveState();
+    }
+
+    function addCustomPacketValue() {
+      const nameInput = document.getElementById('custom-val-name');
+      const defInput = document.getElementById('custom-val-def');
+      const name = nameInput.value.trim();
+      const def = defInput.value.trim() || 'personal guiding principle';
+      if (!name) return;
+
+      const exists = [...PACKET_CORE_VALUES, ...appState.values.custom].some(
+        v => v.name.toLowerCase() === name.toLowerCase()
+      );
+      if (!exists) {
+        appState.values.custom.push({ name, def });
+      }
+      if (!appState.values.selected.includes(name)) {
+        appState.values.selected.push(name);
+      }
+      nameInput.value = '';
+      defInput.value = '';
+      renderValues();
+      saveState();
+      showToast(`Added custom value: ${name}`, 'success');
+    }
+
+    function updateTop5Value(slotIdx, val) {
+      appState.values.top5[slotIdx] = val;
+      renderValues();
+      saveState();
+    }
+
+    function renderValues() {
+      const allValues = [...PACKET_CORE_VALUES, ...(appState.values.custom || [])];
+      const grid = document.getElementById('packet-values-grid');
+      const count = appState.values.selected.length;
+
+      const badge = document.getElementById('values-step1-badge');
+      badge.textContent = `${count} / 8–12 selected`;
+      badge.className = count >= 8 && count <= 12
+        ? 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200'
+        : 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200';
+
+      grid.innerHTML = allValues.map(item => {
+        const selected = appState.values.selected.includes(item.name);
+        return `
+          <button type="button" onclick="toggleCoreValue('${escapeHTML(item.name).replace(/'/g, "\\'")}')"
+            class="flex items-start gap-2.5 p-3 rounded-xl border text-left transition ${
+              selected
+                ? 'bg-aggie-tint border-aggie text-slate-900 shadow-2xs'
+                : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
+            }">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+              selected ? 'bg-aggie text-white' : 'bg-slate-100 text-slate-400'
+            }">${selected ? '&#10003;' : '+'}</span>
+            <div class="text-xs leading-relaxed">
+              <strong class="font-bold ${selected ? 'text-aggie' : 'text-slate-900'}">${escapeHTML(item.name)}</strong>
+              <span class="text-slate-600"> &ndash; ${escapeHTML(item.def)}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Render Top 3-5 Core Values slots
+      const slotsContainer = document.getElementById('top-values-slots');
+      const optionsPool = appState.values.selected.length > 0
+        ? appState.values.selected
+        : allValues.map(v => v.name);
+
+      slotsContainer.innerHTML = [0, 1, 2, 3, 4].map(idx => {
+        const currentVal = appState.values.top5[idx] || '';
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <label class="block text-[11px] font-bold text-aggie mb-1">Core Value #${idx + 1}${idx < 3 ? ' *' : ''}</label>
+            <select onchange="updateTop5Value(${idx}, this.value)"
+              class="w-full text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-aggie">
+              <option value="">-- Select --</option>
+              ${optionsPool.map(vName => `
+                <option value="${escapeHTML(vName)}" ${currentVal === vName ? 'selected' : ''}>${escapeHTML(vName)}</option>
+              `).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Section 3: Attributes Analysis
+     */
+    function updateAttribute(field, val) {
+      appState.attributes[field] = val;
+      saveState();
+    }
+
+    function renderAttributes() {
+      document.getElementById('attr-desired').value = appState.attributes.desiredImage || '';
+      document.getElementById('attr-expectations').value = appState.attributes.fieldExpectations || '';
+      document.getElementById('attr-perception').value = appState.attributes.currentPerception || '';
+      document.getElementById('attr-stereotypes').value = appState.attributes.stereotypes || '';
+      document.getElementById('attr-credibility').value = appState.attributes.credibilityAuthenticity || '';
+    }
+
+    /**
+     * Section 4: Leadership Skills & START Matrix
+     */
+    function updateSkillsStep1(val) {
+      appState.skills.step1Strengths = val;
+      saveState();
+    }
+
+    function setSkillTag(skillName, tag) {
+      if (appState.skills.tags[skillName] === tag) {
+        delete appState.skills.tags[skillName];
+      } else {
+        appState.skills.tags[skillName] = tag;
+      }
+      renderSkills();
+      saveState();
+    }
+
+    function addOtherSkill() {
+      const input = document.getElementById('other-skill-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!appState.skills.otherSkills.includes(val)) {
+        appState.skills.otherSkills.push(val);
+      }
+      appState.skills.tags[val] = 'develop';
+      input.value = '';
+      renderSkills();
+      saveState();
+      showToast(`Added skill: ${val}`, 'success');
+    }
+
+    function updateFocusSkill(slotIdx, skillName) {
+      appState.skills.focus3[slotIdx] = skillName;
+      // Auto-sync into Knowledge Matrix if slot is currently empty
+      if (appState.knowledge.rows[slotIdx] && !appState.knowledge.rows[slotIdx].skill) {
+        appState.knowledge.rows[slotIdx].skill = skillName;
+      }
+      renderSkills();
+      renderKnowledge();
+      saveState();
+    }
+
+    function addStartRow() {
+      const skill = document.getElementById('start-skill').value.trim();
+      if (!skill) {
+        showToast('Please enter a Skill name for the START row.', 'error');
+        return;
+      }
+      appState.skills.startMatrix.push({
+        skill,
+        situation: document.getElementById('start-situation').value.trim(),
+        task: document.getElementById('start-task').value.trim(),
+        action: document.getElementById('start-action').value.trim(),
+        results: document.getElementById('start-results').value.trim(),
+        takeaways: document.getElementById('start-takeaways').value.trim()
+      });
+      ['start-skill', 'start-situation', 'start-task', 'start-action', 'start-results', 'start-takeaways'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      renderSkills();
+      saveState();
+      showToast('Added START example row.', 'success');
+    }
+
+    function deleteStartRow(idx) {
+      appState.skills.startMatrix.splice(idx, 1);
+      renderSkills();
+      saveState();
+    }
+
+    function getAllSkillNames() {
+      const list = [];
+      PACKET_SKILLS_CATEGORIES.forEach(cat => {
+        cat.skills.forEach(s => list.push(s));
+      });
+      (appState.skills.otherSkills || []).forEach(s => {
+        if (!list.includes(s)) list.push(s);
+      });
+      return list;
+    }
+
+    function renderSkills() {
+      document.getElementById('skills-step1').value = appState.skills.step1Strengths || '';
+
+      const categoriesToRender = [
+        ...PACKET_SKILLS_CATEGORIES,
+        ...(appState.skills.otherSkills.length
+          ? [{ category: 'Other Custom Skills', skills: appState.skills.otherSkills }]
+          : [])
+      ];
+
+      const grid = document.getElementById('skills-categories-grid');
+      grid.innerHTML = categoriesToRender.map(group => `
+        <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-aggie border-b border-slate-100 pb-2 mb-2.5">${escapeHTML(group.category)}</h4>
+          <div class="space-y-2">
+            ${group.skills.map(skill => {
+              const currentTag = appState.skills.tags[skill];
+              const safeSkill = escapeHTML(skill).replace(/'/g, "\\'");
+              return `
+                <div class="flex items-center justify-between gap-2 text-xs py-1">
+                  <span class="text-slate-800 font-medium">${escapeHTML(skill)}</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="setSkillTag('${safeSkill}', 'strength')"
+                      class="px-2 py-0.5 rounded-md font-semibold border transition ${
+                        currentTag === 'strength'
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-slate-50 text-slate-500 border-slate-200 hover:border-emerald-400'
+                      }">Strength</button>
+                    <button type="button" onclick="setSkillTag('${safeSkill}', 'develop')"
+                      class="px-2 py-0.5 rounded-md font-semibold border transition ${
+                        currentTag === 'develop'
+                          ? 'bg-aggie text-white border-aggie'
+                          : 'bg-slate-50 text-slate-500 border-slate-200 hover:border-aggie/50'
+                      }">Develop</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Focus 1-3 Skills Slots
+      const allSkills = getAllSkillNames();
+      const focusContainer = document.getElementById('focus-skills-slots');
+      focusContainer.innerHTML = [0, 1, 2].map(idx => {
+        const val = appState.skills.focus3[idx] || '';
+        return `
+          <div class="bg-white border border-aggie-border rounded-xl p-3">
+            <label class="block text-[11px] font-bold text-aggie mb-1">Focus Skill #${idx + 1}</label>
+            <select onchange="updateFocusSkill(${idx}, this.value)"
+              class="w-full text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-aggie">
+              <option value="">-- Choose Skill --</option>
+              ${allSkills.map(s => `<option value="${escapeHTML(s)}" ${val === s ? 'selected' : ''}>${escapeHTML(s)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      // START Matrix List
+      const startList = document.getElementById('start-matrix-list');
+      if (appState.skills.startMatrix.length === 0) {
+        startList.innerHTML = `<p class="text-xs text-slate-400 italic">No START examples added yet.</p>`;
+      } else {
+        startList.innerHTML = appState.skills.startMatrix.map((row, idx) => `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs flex items-start justify-between gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+              <div><strong class="text-aggie">${escapeHTML(row.skill)}</strong><br/><span class="text-slate-600"><strong>S:</strong> ${escapeHTML(row.situation)}</span></div>
+              <div><span class="text-slate-600"><strong>T:</strong> ${escapeHTML(row.task)}</span><br/><span class="text-slate-600"><strong>A:</strong> ${escapeHTML(row.action)}</span></div>
+              <div><span class="text-slate-600"><strong>R:</strong> ${escapeHTML(row.results)}</span><br/><span class="text-slate-600"><strong>T:</strong> ${escapeHTML(row.takeaways)}</span></div>
+            </div>
+            <button type="button" onclick="deleteStartRow(${idx})" class="text-slate-400 hover:text-rose-600 p-1">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    /**
+     * Section 5: Knowledge Matrix
+     */
+    function updateKnowledgeCell(rowIdx, field, val) {
+      appState.knowledge.rows[rowIdx][field] = val;
+      saveState();
+    }
+
+    function renderKnowledge() {
+      const container = document.getElementById('knowledge-matrix-rows');
+      container.innerHTML = appState.knowledge.rows.map((row, idx) => {
+        const suggestedFocus = appState.skills.focus3[idx] || '';
+        const displaySkill = row.skill || suggestedFocus;
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+                <span class="w-6 h-6 rounded-lg bg-aggie text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <input type="text" value="${escapeHTML(displaySkill)}"
+                  placeholder="Skill #${idx + 1} (transferred from Section 4)"
+                  oninput="updateKnowledgeCell(${idx}, 'skill', this.value)"
+                  class="w-full text-sm font-bold text-slate-900 bg-white border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-aggie" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">What do you understand?</label>
+                <textarea rows="3" oninput="updateKnowledgeCell(${idx}, 'understand', this.value)"
+                  placeholder="Conceptual frameworks, principles, and theory you know..."
+                  class="w-full text-xs text-slate-800 bg-white border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:border-aggie">${escapeHTML(row.understand || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">What Experience do you have?</label>
+                <textarea rows="3" oninput="updateKnowledgeCell(${idx}, 'experience', this.value)"
+                  placeholder="Past roles, coursework, or leadership situations..."
+                  class="w-full text-xs text-slate-800 bg-white border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:border-aggie">${escapeHTML(row.experience || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-aggie mb-1">What Development Needs do you have?</label>
+                <textarea rows="3" oninput="updateKnowledgeCell(${idx}, 'needs', this.value)"
+                  placeholder="Knowledge, training, or stretch practice needed..."
+                  class="w-full text-xs text-slate-800 bg-white border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:border-aggie">${escapeHTML(row.needs || '')}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Section 6: Leadership Development Goals (Stretch & Manageable SMART Goals)
+     */
+    function updateGoalField(goalIdx, field, val) {
+      appState.goals[goalIdx][field] = val;
+      saveState();
+    }
+
+    function toggleManageableDone(goalIdx, field) {
+      appState.goals[goalIdx][field] = !appState.goals[goalIdx][field];
+      renderGoals();
+      saveState();
+    }
+
+    function renderGoals() {
+      const container = document.getElementById('stretch-goals-container');
+      container.innerHTML = appState.goals.map((g, idx) => `
+        <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/70">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-aggie text-base font-bold">&#9733;</span>
+            <label class="text-sm font-bold text-slate-900">STRETCH Goal #${idx + 1}</label>
+          </div>
+          <input type="text" value="${escapeHTML(g.stretch || '')}"
+            oninput="updateGoalField(${idx}, 'stretch', this.value)"
+            placeholder="Define your challenging breakthrough goal toward your Personal Vision Statement..."
+            class="w-full text-sm font-medium text-slate-900 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 mb-4 focus:outline-none focus:border-aggie" />
+
+          <div class="space-y-2.5 pl-2 sm:pl-4 border-l-2 border-aggie/30">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" ${g.manageable1Done ? 'checked' : ''} onchange="toggleManageableDone(${idx}, 'manageable1Done')"
+                class="w-4 h-4 rounded accent-[#500000] cursor-pointer shrink-0" title="Mark Manageable Goal 1 Complete" />
+              <input type="text" value="${escapeHTML(g.manageable1 || '')}"
+                oninput="updateGoalField(${idx}, 'manageable1', this.value)"
+                placeholder="• Manageable Goal #1 (Specific, Measurable, Attainable, Realistic, Timely)..."
+                class="flex-1 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-aggie ${g.manageable1Done ? 'line-through text-slate-400' : 'text-slate-800'}" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" ${g.manageable2Done ? 'checked' : ''} onchange="toggleManageableDone(${idx}, 'manageable2Done')"
+                class="w-4 h-4 rounded accent-[#500000] cursor-pointer shrink-0" title="Mark Manageable Goal 2 Complete" />
+              <input type="text" value="${escapeHTML(g.manageable2 || '')}"
+                oninput="updateGoalField(${idx}, 'manageable2', this.value)"
+                placeholder="• Manageable Goal #2 (Optional second S.M.A.R.T. milestone)..."
+                class="flex-1 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-aggie ${g.manageable2Done ? 'line-through text-slate-400' : 'text-slate-800'}" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Section 7: Action Plan Tables (Goal #1, Goal #2, Goal #3)
+     */
+    function updateActionGoalLabel(goalIdx, val) {
+      appState.actionPlan[goalIdx].goalLabel = val;
+      saveState();
+    }
+
+    function updateActionStep(goalIdx, stepIdx, field, val) {
+      appState.actionPlan[goalIdx].steps[stepIdx][field] = val;
+      saveState();
+    }
+
+    function toggleActionStepDone(goalIdx, stepIdx) {
+      appState.actionPlan[goalIdx].steps[stepIdx].done = !appState.actionPlan[goalIdx].steps[stepIdx].done;
+      renderActionPlan();
+      saveState();
+    }
+
+    function addActionStepRow(goalIdx) {
+      appState.actionPlan[goalIdx].steps.push({
+        actions: '',
+        resources: '',
+        timeline: '',
+        done: false
+      });
+      renderActionPlan();
+      saveState();
+    }
+
+    function removeActionStepRow(goalIdx, stepIdx) {
+      if (appState.actionPlan[goalIdx].steps.length <= 1) return;
+      appState.actionPlan[goalIdx].steps.splice(stepIdx, 1);
+      renderActionPlan();
+      saveState();
+    }
+
+    function renderActionPlan() {
+      const container = document.getElementById('action-plan-tables');
+      container.innerHTML = appState.actionPlan.map((plan, gIdx) => {
+        const linkedStretch = appState.goals[gIdx] && appState.goals[gIdx].stretch ? appState.goals[gIdx].stretch : '';
+        const headerVal = plan.goalLabel || linkedStretch;
+
+        return `
+          <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
+            <div class="bg-aggie text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-lg shrink-0">Goal #${gIdx + 1}</span>
+                <input type="text" value="${escapeHTML(headerVal)}"
+                  oninput="updateActionGoalLabel(${gIdx}, this.value)"
+                  placeholder="Enter Goal #${gIdx + 1} title (or auto-linked from Section 6)..."
+                  class="w-full text-xs sm:text-sm font-semibold bg-white/10 text-white placeholder-rose-200 border border-white/20 rounded-lg px-3 py-1 focus:outline-none focus:bg-white/20" />
+              </div>
+              <button type="button" onclick="addActionStepRow(${gIdx})" class="px-3 py-1 text-xs font-semibold bg-white text-aggie hover:bg-rose-50 rounded-lg transition shrink-0">
+                + Add Action Row
+              </button>
+            </div>
+
+            <div class="p-4 space-y-3">
+              ${plan.steps.map((st, sIdx) => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                  <div class="md:col-span-5">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Specific Actions to Take <span class="font-normal text-slate-500">(tasks to complete)</span></label>
+                    <textarea rows="2" oninput="updateActionStep(${gIdx}, ${sIdx}, 'actions', this.value)"
+                      placeholder="Specific tasks you are going to complete..."
+                      class="w-full text-xs bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-aggie ${st.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHTML(st.actions || '')}</textarea>
+                  </div>
+                  <div class="md:col-span-4">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Resources to Assist Development <span class="font-normal text-slate-500">(books, websites, people)</span></label>
+                    <textarea rows="2" oninput="updateActionStep(${gIdx}, ${sIdx}, 'resources', this.value)"
+                      placeholder="Books, articles, websites, or mentors..."
+                      class="w-full text-xs text-slate-800 bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-aggie">${escapeHTML(st.resources || '')}</textarea>
+                  </div>
+                  <div class="md:col-span-3 flex flex-col justify-between">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-700 mb-1">Timeline <span class="font-normal text-slate-500">(target date)</span></label>
+                      <input type="date" value="${escapeHTML(st.timeline || '')}"
+                        oninput="updateActionStep(${gIdx}, ${sIdx}, 'timeline', this.value)"
+                        class="w-full text-xs text-slate-800 bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-aggie" />
+                    </div>
+                    <div class="flex items-center justify-between mt-2 pt-1">
+                      <label class="flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+                        <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleActionStepDone(${gIdx}, ${sIdx})" class="w-3.5 h-3.5 accent-[#500000]" />
+                        <span>Completed</span>
+                      </label>
+                      ${plan.steps.length > 1 ? `
+                        <button type="button" onclick="removeActionStepRow(${gIdx}, ${sIdx})" class="text-xs text-slate-400 hover:text-rose-600">Remove</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Section 8: Complete Compiled Print-Ready Packet Renderer
+     */
+    function renderCompiledPacket() {
+      const container = document.getElementById('compiled-packet-document');
+      const name = appState.cover.name.trim() || '__________________________';
+      const date = appState.cover.date.trim() || '______________';
+      const topValues = appState.values.top5.filter(Boolean);
+
+      container.innerHTML = `
+        <!-- Clean Packet Title Block -->
+        <div class="border-b-2 border-aggie pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-aggie">Texas A&amp;M University &bull; The Bush School of Government &amp; Public Service</p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Public Service Leadership Program</h1>
+            <p class="text-base font-bold text-aggie">Individual Leadership Plan (ILP)</p>
+          </div>
+          <div class="text-xs sm:text-right space-y-1 text-slate-700">
+            <p><strong>Name:</strong> ${escapeHTML(name)}</p>
+            <p><strong>Date:</strong> ${escapeHTML(date)}</p>
+          </div>
+        </div>
+
+        <!-- 1. Personal Vision Statement -->
+        <section class="page-break-inside-avoid">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-aggie border-b border-slate-200 pb-1 mb-3">1. Personal Vision Statement</h2>
+          <div class="font-serif text-sm leading-relaxed text-slate-800 bg-stonewarm border-l-4 border-aggie p-4 rounded-r-xl whitespace-pre-line">
+            ${escapeHTML(appState.vision.statement.trim() || 'Personal Vision Statement not yet entered.')}
+          </div>
+        </section>
+
+        <!-- 2. Core Values -->
+        <section class="page-break-inside-avoid">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-aggie border-b border-slate-200 pb-1 mb-3">2. Core Values</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="border border-slate-200 rounded-xl p-3.5">
+              <div class="font-bold text-slate-800 mb-1.5">Prioritized Values (8&ndash;12):</div>
+              <p class="text-slate-700">${appState.values.selected.length ? escapeHTML(appState.values.selected.join(', ')) : 'None selected yet.'}</p>
+            </div>
+            <div class="border border-aggie-border bg-aggie-tint/40 rounded-xl p-3.5">
+              <div class="font-bold text-aggie mb-1.5">Top Core Values (3&ndash;5):</div>
+              ${topValues.length
+                ? `<ol class="list-decimal list-inside space-y-0.5 font-semibold text-slate-900">${topValues.map(v => `<li>${escapeHTML(v)}</li>`).join('')}</ol>`
+                : '<p class="text-slate-500 italic">None ranked yet.</p>'}
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Attributes Analysis -->
+        <section class="page-break-inside-avoid">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-aggie border-b border-slate-200 pb-1 mb-3">3. Attributes Analysis</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl border border-slate-200">
+              <strong class="text-slate-900 block mb-1">Desired Professional Image:</strong>
+              <p class="text-slate-700 whitespace-pre-line">${escapeHTML(appState.attributes.desiredImage || '—')}</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <strong class="text-slate-900 block mb-1">Field Professionalism Expectations:</strong>
+              <p class="text-slate-700 whitespace-pre-line">${escapeHTML(appState.attributes.fieldExpectations || '—')}</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <strong class="text-slate-900 block mb-1">How Others Currently Perceive You:</strong>
+              <p class="text-slate-700 whitespace-pre-line">${escapeHTML(appState.attributes.currentPerception || '—')}</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <strong class="text-slate-900 block mb-1">Stereotypes &amp; Authentic Credibility:</strong>
+              <p class="text-slate-700 whitespace-pre-line">${escapeHTML([appState.attributes.stereotypes, appState.attributes.credibilityAuthenticity].filter(Boolean).join('\n\n') || '—')}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 & 5. Leadership Skills & Knowledge Gap Matrix -->
+        <section class="page-break-inside-avoid">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-aggie border-b border-slate-200 pb-1 mb-3">4 &amp; 5. Focus Leadership Skills &amp; Knowledge Matrix</h2>
+          <p class="text-xs text-slate-700 mb-3"><strong>Existing Strengths (Step 1):</strong> ${escapeHTML(appState.skills.step1Strengths || '—')}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border border-slate-300">
+              <thead class="bg-slate-100 text-slate-900">
+                <tr>
+                  <th class="border border-slate-300 p-2 text-left w-1/5">Focus Skill</th>
+                  <th class="border border-slate-300 p-2 text-left w-1/4">What do you understand?</th>
+                  <th class="border border-slate-300 p-2 text-left w-1/4">What Experience do you have?</th>
+                  <th class="border border-slate-300 p-2 text-left">What Development Needs do you have?</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${appState.knowledge.rows.map((r, i) => {
+                  const sk = r.skill || appState.skills.focus3[i] || `Focus Skill #${i + 1}`;
+                  return `
+                    <tr>
+                      <td class="border border-slate-300 p-2 font-bold text-slate-900">${escapeHTML(sk)}</td>
+                      <td class="border border-slate-300 p-2 text-slate-700">${escapeHTML(r.understand || '—')}</td>
+                      <td class="border border-slate-300 p-2 text-slate-700">${escapeHTML(r.experience || '—')}</td>
+                      <td class="border border-slate-300 p-2 text-slate-700">${escapeHTML(r.needs || '—')}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Leadership Development Goals -->
+        <section class="page-break-inside-avoid">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-aggie border-b border-slate-200 pb-1 mb-3">6. Leadership Development Goals (Stretch &amp; Manageable S.M.A.R.T.)</h2>
+          <div class="space-y-3 text-xs">
+            ${appState.goals.map((g, idx) => `
+              <div class="border border-slate-200 rounded-xl p-3.5">
+                <div class="font-bold text-slate-900 mb-1">&#9733; STRETCH Goal #${idx + 1}: ${escapeHTML(g.stretch || 'Not specified')}</div>
+                <ul class="pl-4 space-y-1 text-slate-700">
+                  <li>${g.manageable1Done ? '&#9745;' : '&#9744;'} <strong>Manageable Goal 1:</strong> ${escapeHTML(g.manageable1 || '—')}</li>
+                  ${g.manageable2 ? `<li>${g.manageable2Done ? '&#9745;' : '&#9744;'} <strong>Manageable Goal 2:</strong> ${escapeHTML(g.manageable2)}</li>` : ''}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 7. Action Plan -->
+        <section>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-aggie border-b border-slate-200 pb-1 mb-3">7. Action Plan</h2>
+          <div class="space-y-4 text-xs">
+            ${appState.actionPlan.map((plan, gIdx) => {
+              const label = plan.goalLabel || (appState.goals[gIdx] && appState.goals[gIdx].stretch) || `Goal #${gIdx + 1}`;
+              return `
+                <div class="page-break-inside-avoid">
+                  <div class="font-bold text-slate-900 mb-1.5">Goal #${gIdx + 1}: ${escapeHTML(label)}</div>
+                  <table class="w-full border border-slate-300">
+                    <thead class="bg-slate-100">
+                      <tr>
+                        <th class="border border-slate-300 p-2 text-left w-2/5">Specific Actions to Take</th>
+                        <th class="border border-slate-300 p-2 text-left w-2/5">Resources to Assist Development</th>
+                        <th class="border border-slate-300 p-2 text-left w-1/5">Timeline</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${plan.steps.map(st => `
+                        <tr>
+                          <td class="border border-slate-300 p-2">${st.done ? '&#9745; ' : ''}${escapeHTML(st.actions || '—')}</td>
+                          <td class="border border-slate-300 p-2">${escapeHTML(st.resources || '—')}</td>
+                          <td class="border border-slate-300 p-2">${escapeHTML(st.timeline || '—')}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * Global Toolbar Actions: Load Sample, Reset/Clear All, Export/Import JSON
+     */
+    function loadSamplePlan() {
+      openConfirmModal(
+        'Load Sample Bush School ILP?',
+        'This will populate all 8 packet sections with a realistic public service leadership example so you can preview how a completed plan looks.',
+        () => {
+          appState = createSampleState();
+          renderAll();
+          saveState();
+          showToast('Sample Individual Leadership Plan loaded!', 'success');
+        }
+      );
+    }
+
+    function confirmResetPlan() {
+      openConfirmModal(
+        'Reset / Clear All Fields?',
+        'This will clear every entry across all sections and reset your overall and per-section progress back to 0%.',
+        () => {
+          history.replaceState(null, '', window.location.href.split('#')[0]);
+          document.getElementById('shared-plan-banner').classList.add('hidden');
+          appState = createEmptyState();
+          renderAll();
+          saveState();
+          showToast('All fields cleared — progress is back at 0%.');
+        }
+      );
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const slug = (appState.cover.name || 'bush-school-ilp').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.href = url;
+      a.download = `${slug}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ILP exported as JSON file.', 'success');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          appState = mergeWithEmptyState(parsed);
+          renderAll();
+          saveState();
+          showToast('ILP imported successfully!', 'success');
+        } catch (err) {
+          showToast('Invalid JSON file selected.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderCover();
+      renderVision();
+      renderValues();
+      renderAttributes();
+      renderSkills();
+      renderKnowledge();
+      renderGoals();
+      renderActionPlan();
+      renderCompiledPacket();
+      updateProgressUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadInitialState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
